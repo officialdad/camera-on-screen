@@ -32,7 +32,7 @@ permissions:
 jobs:
   release-linux:
     name: Linux tarball + publish release
-    runs-on: [self-hosted, linux, rtx]
+    runs-on: [self-hosted, Linux, X64, gpu]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

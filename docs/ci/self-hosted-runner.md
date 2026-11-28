@@ -144,8 +144,8 @@ containing `not built in`), so a stale stub can never pass CI green.
 
 ## Linux RTX runner (Phase 5 — `ci-linux.yml` `maxine-rtx` job)
 
-The CachyOS dev box (RTX 3090) is registered as a **repo-level** runner named
-`cachyos-rtx3090` with labels `[self-hosted, linux, rtx]`. It runs the SDK-config
+The CachyOS dev box (RTX 3090) is registered as an **org-level** runner named
+`cachyos-rtx3090` with labels `[self-hosted, Linux, X64, gpu]`. It runs the SDK-config
 shim build + deploy-check + Maxine capability probe (GPU-only; the full camera
 gate `effects_drive` stays manual because the box's camera is in interactive use).
 
@@ -155,9 +155,9 @@ Setup (already done on the box; repeat only on a rebuild):
 mkdir ~/actions-runner && cd ~/actions-runner
 curl -sLo r.tar.gz https://github.com/actions/runner/releases/download/v<VER>/actions-runner-linux-x64-<VER>.tar.gz
 tar xzf r.tar.gz && rm r.tar.gz
-TOKEN=$(gh api -X POST repos/officialdad/camera-on-screen/actions/runners/registration-token --jq .token)
-./config.sh --unattended --url https://github.com/officialdad/camera-on-screen \
-  --token "$TOKEN" --name cachyos-rtx3090 --labels rtx --replace
+TOKEN=$(gh api -X POST orgs/officialdad/actions/runners/registration-token --jq .token)
+./config.sh --unattended --url https://github.com/officialdad \
+  --token "$TOKEN" --name cachyos-rtx3090 --labels gpu --replace
 ```
 
 No sudo on the box, so **not** `svc.sh` — a **user** systemd unit
