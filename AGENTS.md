@@ -150,7 +150,7 @@ instead of its co-shipped CUDA-11 cudart (ELF flat namespace has no Windows
 distinct-DLL-name isolation). Deploy-the-right-shim check: `nm -D` shows `GetOSInfo` and
 `strings` lacks `"not built in"` = SDK build. **ONNX green screen (issue #24, 2026-07-30):**
 second green-screen engine `seg_onnx.{h,cpp}` — MediaPipe selfie-segmentation (256×256,
-Apache-2.0) in ONNX Runtime 1.28 **CPU EP**, works on any hardware, both OSes. No build flag:
+Apache-2.0) in ONNX Runtime 1.31 **CPU EP**, works on any hardware, both OSes. No build flag:
 ORT is dlopen'd (`OrtGetApiBase`) from `COS_SEG_RUNTIME_DIR` else `<shim>/onnx/`
 (`libonnxruntime.so.1`/`onnxruntime.dll` + `selfie_segmentation.onnx`); vendored MIT C headers
 in `native/shim/third_party/onnxruntime/`. Backend select: `CosParams.green_screen_backend` 0
